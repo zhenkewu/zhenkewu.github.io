@@ -237,15 +237,74 @@ with gratitude.
 	<div class="col-md-8">
 		<div class="post">
 		In press...watch this space!
+		{% paper_bibtex %}
 		</div>
 	</div>
 	{% else %}
 	<div class="col-md-8">	
 		<div class="post">
+			{% paper_with_bibtex %}
 			{{ content }}
+			{% endpaper_with_bibtex %}
 		</div>	
 	</div>
 	{% endif %}
+
+<script>
+(function () {
+  if (window.__paperBibtexCopy) return;
+  window.__paperBibtexCopy = true;
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    document.body.removeChild(area);
+    return copied;
+  }
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest ? event.target.closest('.bibtex-copy') : null;
+    if (!button) return;
+    var block = button.closest ? button.closest('.bibtex-cite') : null;
+    var pre = block ? block.querySelector('.bibtex-entry') : null;
+    if (!pre) return;
+    var text = pre.textContent.replace(/^\s+|\s+$/g, '');
+    var mark = function (label) {
+      button.textContent = label;
+      button.classList.add('is-copied');
+      window.setTimeout(function () {
+        button.textContent = 'Copy';
+        button.classList.remove('is-copied');
+      }, 1600);
+    };
+    var selectEntry = function () {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+    var copied = function () { mark('Copied'); };
+    var selected = function () { selectEntry(); mark('Selected'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied, function () {
+        if (fallbackCopy(text)) copied();
+        else selected();
+      });
+    } else if (fallbackCopy(text)) {
+      copied();
+    } else {
+      selected();
+    }
+  });
+})();
+</script>
 
 	<div class="col-md-1"></div>
 </div>
