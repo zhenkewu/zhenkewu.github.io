@@ -25,31 +25,31 @@ with gratitude.
 				{% for author_iter in authorsq %}
 				{% if forloop.last %}
 				     {% assign in_file = false %}
-					 {% assign in_file_web = false %}
+					 {% assign in_file_url = false %}
 				     {% for person in site.categories.team %}
 					 		{% if author_iter contains person.title %}
 							     {% assign in_file = true %}
-								 {% assign in_file_web = person.web %}
+								 {% assign in_file_url = person.url %}
 							{% endif %}
 					 {% endfor %}
 					 
-					 {% if in_file %}
-     								<a href="http://{{ in_file_web }}">{{ author_iter }}</a> ({{ page.year }}). 
+					 {% if in_file and in_file_url %}
+     								<a href="{{ in_file_url }}">{{ author_iter }}</a> ({{ page.year }}). 
 					 {% else %}
      								{{ author_iter }} ({{page.year}}).
                      {% endif %}
 				 {% else %}
 				     {% assign in_file = false %}
-					 {% assign in_file_web = false %}
+					 {% assign in_file_url = false %}
 				     {% for person in site.categories.team %}
 					 		{% if author_iter contains person.title %}
 							     {% assign in_file = true %}
-								 {% assign in_file_web = person.web %}
+								 {% assign in_file_url = person.url %}
 							{% endif %}
 					 {% endfor %}
 				 
-					 {% if in_file %}
-	 								<a href="http://{{ in_file_web }}">{{ author_iter }}</a>, 
+					 {% if in_file and in_file_url %}
+	 								<a href="{{ in_file_url }}">{{ author_iter }}</a>, 
 					 {% else %}
 	 								{{ author_iter }},
 	                 {% endif %}

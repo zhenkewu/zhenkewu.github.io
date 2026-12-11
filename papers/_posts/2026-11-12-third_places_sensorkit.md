@@ -11,7 +11,7 @@ slides:
 supplement: 
 poster: 
 github: 
-doi: 10.64898/2026.03.12.26348188
+doi: 10.1371/journal.pdig.0001869
 external_link: 
 video_link: 
 type: substantive
