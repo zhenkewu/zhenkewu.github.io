@@ -3,7 +3,7 @@ layout: paper
 title: "Longitudinal Prediction-Powered Inference"
 image: /assets/images/papers/longitudinal_PPI.png
 authors: Kexin Li, Xingran Chen, Zhenke Wu
-year: 2026
+year: 
 shortref: Li et al.
 journal: submitted
 pdf:
